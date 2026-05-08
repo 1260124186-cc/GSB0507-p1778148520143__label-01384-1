@@ -1,0 +1,110 @@
+<!--pages/login/login.wxml-->
+<view class="page-login">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo">☕</view>
+    <view class="brand-name">Coffee Bean</view>
+    <view class="brand-slogan">品味每一杯的温度</view>
+  </view>
+
+  <!-- 登录方式切换 -->
+  <view class="login-tabs">
+    <view 
+      class="tab-item {{loginType === 'wechat' ? 'active' : ''}}"
+      bindtap="onSwitchLoginType"
+      data-type="wechat"
+    >微信登录</view>
+    <view 
+      class="tab-item {{loginType === 'phone' ? 'active' : ''}}"
+      bindtap="onSwitchLoginType"
+      data-type="phone"
+    >手机号登录</view>
+  </view>
+
+  <!-- 微信登录 -->
+  <view class="login-content" wx:if="{{loginType === 'wechat'}}">
+    <view class="wechat-login">
+      <view class="wechat-icon">💬</view>
+      <view class="wechat-text">微信一键登录</view>
+      <view class="wechat-desc">快速安全，无需密码</view>
+    </view>
+    
+    <button 
+      class="login-btn wechat {{loading ? 'loading' : ''}}"
+      bindtap="onWechatLogin"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '微信授权登录'}}
+    </button>
+  </view>
+
+  <!-- 手机号登录 -->
+  <view class="login-content" wx:if="{{loginType === 'phone'}}">
+    <view class="form-group">
+      <view class="input-wrapper">
+        <text class="input-prefix">+86</text>
+        <input 
+          class="form-input"
+          type="number"
+          maxlength="11"
+          placeholder="请输入手机号"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <view class="input-wrapper code-input">
+        <input 
+          class="form-input"
+          type="number"
+          maxlength="6"
+          placeholder="请输入验证码"
+          value="{{code}}"
+          bindinput="onCodeInput"
+        />
+        <view 
+          class="code-btn {{countdown > 0 ? 'disabled' : ''}}"
+          bindtap="onSendCode"
+        >
+          {{countdown > 0 ? countdown + 's' : '获取验证码'}}
+        </view>
+      </view>
+    </view>
+    
+    <button 
+      class="login-btn phone {{loading ? 'loading' : ''}}"
+      bindtap="onPhoneLogin"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+  </view>
+
+  <!-- 用户协议 -->
+  <view class="agreement-section">
+    <view class="checkbox-wrapper" bindtap="onToggleAgreed">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        <text wx:if="{{agreed}}">✓</text>
+      </view>
+      <view class="agreement-text">
+        <text>我已阅读并同意</text>
+        <text class="link" catchtap="onViewAgreement">《用户协议》</text>
+        <text>和</text>
+        <text class="link" catchtap="onViewPrivacy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="bottom-decoration">
+    <view class="decoration-line"></view>
+    <view class="decoration-text">更多登录方式</view>
+    <view class="decoration-line"></view>
+  </view>
+
+  <view class="other-login">
+    <view class="other-item">📱</view>
+  </view>
+</view>

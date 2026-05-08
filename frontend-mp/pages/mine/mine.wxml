@@ -1,0 +1,104 @@
+<!--pages/mine/mine.wxml-->
+<view class="page-mine">
+  <!-- 顶部背景 -->
+  <view class="header-bg">
+    <view class="bg-pattern"></view>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info" bindtap="onUserTap">
+      <view class="avatar-wrapper">
+        <image 
+          class="user-avatar" 
+          src="{{userInfo.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200'}}" 
+          mode="aspectFill"
+        />
+        <view class="level-badge" style="background-color: {{userInfo.levelColor || '#FFD700'}}">
+          {{userInfo.level || 3}}
+        </view>
+      </view>
+      <view class="user-content">
+        <view class="user-name">{{userInfo.nickname || '咖啡爱好者'}}</view>
+        <view class="user-phone">{{userInfo.phone || '点击登录'}}</view>
+      </view>
+      <view class="user-arrow">›</view>
+    </view>
+
+    <!-- 会员等级 -->
+    <view class="member-section" wx:if="{{isLogin}}">
+      <view class="member-header">
+        <view class="member-level">
+          <view class="level-icon">👑</view>
+          <view class="level-name" style="color: {{userInfo.levelColor}}">{{userInfo.levelName}}</view>
+        </view>
+        <view class="member-benefits" bindtap="onViewBenefits">
+          <text>会员权益</text>
+          <text class="benefits-arrow">›</text>
+        </view>
+      </view>
+      <view class="member-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{userInfo.progress}}%"></view>
+        </view>
+        <view class="progress-text" wx:if="{{userInfo.needPoints > 0}}">
+          再消费{{userInfo.needPoints}}积分升级
+        </view>
+        <view class="progress-text" wx:else>
+          已达最高等级
+        </view>
+      </view>
+    </view>
+
+    <!-- 签到按钮 -->
+    <view class="checkin-btn" bindtap="onCheckIn" wx:if="{{isLogin}}">
+      <view class="checkin-icon">📅</view>
+      <view class="checkin-text">签到</view>
+    </view>
+  </view>
+
+  <!-- 功能网格 -->
+  <view class="function-grid">
+    <view 
+      wx:for="{{functionGrid}}" 
+      wx:key="id"
+      class="grid-item"
+      bindtap="onGridTap"
+      data-id="{{item.id}}"
+      data-value="{{item.value}}"
+    >
+      <view class="grid-icon">{{item.icon}}</view>
+      <view class="grid-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+      <view class="grid-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="function-list">
+    <view 
+      wx:for="{{functionList}}" 
+      wx:key="id"
+      class="list-item"
+      bindtap="onFunctionTap"
+      data-id="{{item.id}}"
+    >
+      <view class="item-left">
+        <view class="item-icon">{{item.icon}}</view>
+        <view class="item-content">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-desc">{{item.desc}}</view>
+        </view>
+      </view>
+      <view class="item-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <view class="brand-text">☕ Coffee Bean</view>
+    <view class="version-text">Version 1.0.0</view>
+  </view>
+  
+  <!-- 自定义TabBar -->
+  <custom-tabbar selected="{{3}}"></custom-tabbar>
+</view>

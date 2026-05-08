@@ -1,0 +1,38 @@
+<!--pages/store-select/store-select.wxml-->
+<view class="page-store">
+  <view class="store-list">
+    <view 
+      wx:for="{{stores}}" 
+      wx:key="id"
+      class="store-card {{currentStoreId === item.id ? 'selected' : ''}}"
+      bindtap="onSelectStore"
+      data-id="{{item.id}}"
+    >
+      <view class="store-main">
+        <view class="store-icon">🏪</view>
+        <view class="store-info">
+          <view class="store-name">
+            {{item.name}}
+            <view wx:if="{{currentStoreId === item.id}}" class="current-tag">当前</view>
+          </view>
+          <view class="store-address">{{item.address}}</view>
+          <view class="store-meta">
+            <view class="meta-item">
+              <text class="meta-icon">🕐</text>
+              <text>{{item.businessHours}}</text>
+            </view>
+            <view class="meta-item">
+              <text class="meta-icon">📍</text>
+              <text>{{item.distanceText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="store-action">
+        <view class="call-btn" catchtap="onCallStore" data-phone="{{item.phone}}">
+          <text>📞</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

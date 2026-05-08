@@ -1,0 +1,368 @@
+/* pages/checkout/checkout.wxss */
+
+.page-checkout {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: 180rpx;
+}
+
+.section {
+  margin: 24rpx;
+  padding: 24rpx;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 20rpx;
+}
+
+/* 取餐方式 */
+.pickup-options {
+  display: flex;
+  gap: 20rpx;
+}
+
+.pickup-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 16rpx;
+  background-color: #F5F2EF;
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.pickup-option.active {
+  background-color: rgba(139, 69, 19, 0.1);
+  border-color: var(--color-primary);
+}
+
+.option-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.option-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.pickup-option.active .option-text {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.option-desc {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+/* 门店信息 */
+.store-card {
+  display: flex;
+  align-items: center;
+}
+
+.store-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.store-info {
+  flex: 1;
+}
+
+.store-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.store-address {
+  font-size: 24rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+/* 配送地址 */
+.address-card {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.address-content {
+  flex: 1;
+}
+
+.address-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-right: 20rpx;
+}
+
+.address-phone {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.address-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.empty-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--color-text-light);
+}
+
+.address-arrow {
+  font-size: 36rpx;
+  color: var(--color-text-light);
+  margin-left: 16rpx;
+}
+
+/* 商品列表 */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.product-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.product-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.product-specs {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+.product-price {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-top: 4rpx;
+}
+
+.product-quantity {
+  display: flex;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F5F2EF;
+  border-radius: 50%;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.qty-btn.plus {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #FFFFFF;
+}
+
+.qty-value {
+  width: 56rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 备注 */
+.remark-input {
+  background-color: #F5F2EF;
+  border-radius: var(--radius-sm);
+  padding: 20rpx;
+}
+
+.remark-input input {
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+/* 支付方式 */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #F5F2EF;
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+}
+
+.payment-option.active {
+  background-color: rgba(139, 69, 19, 0.1);
+  border-color: var(--color-primary);
+}
+
+.payment-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.payment-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.payment-check {
+  font-size: 28rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* 费用明细 */
+.fee-section {
+  padding-bottom: 16rpx;
+}
+
+.fee-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.fee-item .free {
+  color: var(--color-success);
+}
+
+.fee-tip {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  background-color: rgba(139, 69, 19, 0.08);
+  padding: 12rpx 16rpx;
+  border-radius: var(--radius-sm);
+  margin-top: 12rpx;
+}
+
+/* 底部结算栏 */
+.checkout-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: var(--color-card);
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.checkout-info {
+  flex: 1;
+}
+
+.checkout-label {
+  font-size: 24rpx;
+  color: var(--color-text-light);
+}
+
+.checkout-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.price-value {
+  font-size: 40rpx;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.checkout-detail {
+  font-size: 20rpx;
+  color: var(--color-text-light);
+  margin-top: 2rpx;
+}
+
+.checkout-btn {
+  padding: 24rpx 56rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: var(--radius-full);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.checkout-btn.disabled {
+  opacity: 0.6;
+}

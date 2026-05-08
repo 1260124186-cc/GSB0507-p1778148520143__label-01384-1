@@ -1,0 +1,185 @@
+<!--pages/home/home.wxml-->
+<view class="page-home">
+  <!-- 顶部搜索栏 -->
+  <view class="search-header">
+    <view class="store-info" bindtap="onStoreTap">
+      <view class="store-icon">📍</view>
+      <view class="store-content">
+        <view class="store-name">{{currentStore.name || '选择门店'}}</view>
+        <view class="store-distance">{{currentStore.distance || '点击选择'}}</view>
+      </view>
+      <view class="store-arrow">›</view>
+    </view>
+    <view class="search-box" bindtap="onSearchTap">
+      <view class="search-icon">🔍</view>
+      <view class="search-placeholder">搜索咖啡、茶饮...</view>
+    </view>
+  </view>
+
+  <!-- 轮播Banner -->
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper"
+      indicator-dots="{{false}}"
+      autoplay="{{true}}"
+      interval="{{4000}}"
+      circular="{{true}}"
+      bindchange="onBannerChange"
+    >
+      <swiper-item 
+        wx:for="{{banners}}" 
+        wx:key="id"
+        bindtap="onBannerTap"
+        data-index="{{index}}"
+      >
+        <view class="banner-item">
+          <image 
+            class="banner-image" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+          />
+          <view class="banner-overlay">
+            <view class="banner-title">{{item.title}}</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <!-- 自定义指示器 -->
+    <view class="banner-indicators">
+      <view 
+        wx:for="{{banners}}" 
+        wx:key="id"
+        class="indicator-dot {{currentBanner === index ? 'active' : ''}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry-section">
+    <view class="quick-entry-grid">
+      <view 
+        wx:for="{{quickEntries}}" 
+        wx:key="id"
+        class="quick-entry-item"
+        bindtap="onQuickEntryTap"
+        data-id="{{item.id}}"
+      >
+        <view class="entry-icon-wrapper">
+          <view class="entry-icon">{{item.icon}}</view>
+          <view wx:if="{{item.badge}}" class="entry-badge">{{item.badge}}</view>
+        </view>
+        <view class="entry-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="section recommend-section">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="title-icon">☕</view>
+        <view class="title-text">人气推荐</view>
+      </view>
+      <view class="section-more" bindtap="onViewAllRecommend">
+        <text>查看全部</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+    <scroll-view class="product-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="product-list horizontal">
+        <view 
+          wx:for="{{recommendProducts}}" 
+          wx:key="id"
+          class="product-card-small"
+          bindtap="onProductTap"
+          data-id="{{item.id}}"
+        >
+          <view class="product-image-wrapper">
+            <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+            <view wx:if="{{item.isHot}}" class="product-tag hot">HOT</view>
+            <view wx:elif="{{item.isNew}}" class="product-tag new">NEW</view>
+          </view>
+          <view class="product-info">
+            <view class="product-name">{{item.name}}</view>
+            <view class="product-name-en">{{item.nameEn}}</view>
+            <view class="product-bottom">
+              <view class="product-price">
+                <text class="price-symbol">¥</text>
+                <text class="price-value">{{item.price}}</text>
+                <text wx:if="{{item.originalPrice > item.price}}" class="price-original">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="add-btn" catchtap="onAddToCart" data-id="{{item.id}}">
+                <text>+</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 当季特饮 -->
+  <view class="section season-section">
+    <view class="section-header">
+      <view class="section-title">
+        <view class="title-icon">🍂</view>
+        <view class="title-text">当季特饮</view>
+      </view>
+      <view class="section-more" bindtap="onViewAllSeason">
+        <text>查看全部</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+    <view class="product-grid">
+      <view 
+        wx:for="{{seasonProducts}}" 
+        wx:key="id"
+        class="product-card-grid"
+        bindtap="onProductTap"
+        data-id="{{item.id}}"
+      >
+        <view class="product-image-wrapper">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+          <view wx:if="{{item.isNew}}" class="product-tag new">新品</view>
+        </view>
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-desc">{{item.description}}</view>
+          <view class="product-tags">
+            <view wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="mini-tag">{{tag}}</view>
+          </view>
+          <view class="product-bottom">
+            <view class="product-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+            </view>
+            <view class="add-btn" catchtap="onAddToCart" data-id="{{item.id}}">
+              <text>+</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 品牌故事 -->
+  <view class="section brand-section">
+    <view class="brand-card">
+      <view class="brand-bg"></view>
+      <view class="brand-content">
+        <view class="brand-logo">☕</view>
+        <view class="brand-title">Coffee Bean</view>
+        <view class="brand-slogan">品味每一杯的温度</view>
+        <view class="brand-desc">
+          我们精选全球优质咖啡豆，用心萃取每一杯咖啡，致力于为您带来极致的咖啡体验。
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部间距 -->
+  <view class="bottom-space"></view>
+  
+  <!-- 自定义TabBar -->
+  <custom-tabbar selected="{{0}}"></custom-tabbar>
+</view>

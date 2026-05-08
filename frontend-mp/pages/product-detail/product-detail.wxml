@@ -1,0 +1,127 @@
+<!--pages/product-detail/product-detail.wxml-->
+<view class="page-product-detail" wx:if="{{product}}">
+  <!-- 商品图片 -->
+  <view class="product-gallery">
+    <swiper 
+      class="gallery-swiper"
+      indicator-dots="{{false}}"
+      bindchange="onImageChange"
+    >
+      <swiper-item>
+        <image 
+          class="gallery-image" 
+          src="{{product.image}}" 
+          mode="aspectFill"
+          bindtap="onPreviewImage"
+        />
+      </swiper-item>
+    </swiper>
+    
+    <!-- 标签 -->
+    <view class="product-badges">
+      <view wx:if="{{product.isHot}}" class="badge hot">HOT</view>
+      <view wx:if="{{product.isNew}}" class="badge new">新品</view>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-info card">
+    <view class="info-header">
+      <view class="product-name">{{product.name}}</view>
+      <view class="product-name-en">{{product.nameEn}}</view>
+    </view>
+    
+    <view class="product-price-row">
+      <view class="current-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{product.price + specPrice}}</text>
+      </view>
+      <view wx:if="{{product.originalPrice > product.price}}" class="original-price">
+        ¥{{product.originalPrice}}
+      </view>
+      <view class="sales-count">已售 {{product.sales}}</view>
+    </view>
+
+    <view class="product-desc">{{product.description}}</view>
+
+    <view class="product-tags">
+      <view 
+        wx:for="{{product.tags}}" 
+        wx:key="*this"
+        class="tag"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 规格选择 -->
+  <view class="spec-section card" wx:if="{{product.specs.length > 0}}">
+    <view class="section-title">规格选择</view>
+    
+    <view 
+      wx:for="{{product.specs}}" 
+      wx:key="name"
+      class="spec-group"
+    >
+      <view class="spec-label">{{item.name}}</view>
+      <view class="spec-options">
+        <view 
+          wx:for="{{item.options}}" 
+          wx:key="*this"
+          wx:for-item="option"
+          wx:for-index="optionIdx"
+          class="spec-option {{selectedSpecs[index].index === optionIdx ? 'active' : ''}}"
+          bindtap="onSpecSelect"
+          data-spec-index="{{index}}"
+          data-option-index="{{optionIdx}}"
+        >
+          <text>{{option}}</text>
+          <text wx:if="{{item.prices[optionIdx] > 0}}" class="option-extra">+¥{{item.prices[optionIdx]}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section card">
+    <view class="section-title">购买数量</view>
+    <view class="quantity-control">
+      <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="onQuantityMinus">-</view>
+      <view class="qty-value">{{quantity}}</view>
+      <view class="qty-btn plus" bindtap="onQuantityPlus">+</view>
+    </view>
+  </view>
+
+  <!-- 底部栏 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="bar-item" bindtap="onToggleFavorite">
+        <view class="item-icon">{{isFavorite ? '❤️' : '🤍'}}</view>
+        <view class="item-text">收藏</view>
+      </view>
+      <view class="bar-item" bindtap="onGoToCart">
+        <view class="item-icon">🛒</view>
+        <view wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</view>
+        <view class="item-text">购物车</view>
+      </view>
+    </view>
+    <view class="bar-right">
+      <view class="bar-btn add-cart" bindtap="onAddToCart">加入购物车</view>
+      <view class="bar-btn buy-now" bindtap="onBuyNow">立即购买</view>
+    </view>
+  </view>
+
+  <!-- 加入购物车动画 -->
+  <view 
+    wx:if="{{showCartAnimation}}" 
+    class="cart-animation"
+    animation="{{animationData}}"
+  >
+    <image class="animation-image" src="{{product.image}}" mode="aspectFill" />
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view wx:else class="loading-state">
+  <view class="loading-spinner"></view>
+  <text>加载中...</text>
+</view>

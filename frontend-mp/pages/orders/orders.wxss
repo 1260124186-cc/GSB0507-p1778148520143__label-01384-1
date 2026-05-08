@@ -1,0 +1,347 @@
+/* pages/orders/orders.wxss */
+
+.page-orders {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--color-bg);
+}
+
+/* ========== Tab栏 ========== */
+.tabs-bar {
+  background-color: var(--color-card);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.tabs-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.tabs-wrapper {
+  display: inline-flex;
+  padding: 0 24rpx;
+}
+
+.tab-item {
+  position: relative;
+  padding: 28rpx 32rpx;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+}
+
+.tab-item.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.tab-text {
+  position: relative;
+  z-index: 1;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: 3rpx;
+}
+
+/* ========== 订单列表 ========== */
+.orders-scroll {
+  flex: 1;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+/* 加载中 */
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: var(--color-text-light);
+}
+
+/* 空状态 */
+.empty-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  opacity: 0.6;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--color-text-light);
+  margin-bottom: 32rpx;
+}
+
+.empty-btn {
+  padding: 20rpx 48rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: var(--radius-full);
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* 订单列表 */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* ========== 订单卡片 ========== */
+.order-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* 订单头部 */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.order-store {
+  display: flex;
+  align-items: center;
+}
+
+.store-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.store-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 订单商品 */
+.order-products {
+  padding: 20rpx 28rpx;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.product-row:not(:last-child) {
+  border-bottom: 1rpx solid var(--color-border);
+  padding-bottom: 20rpx;
+  margin-bottom: 8rpx;
+}
+
+.product-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-specs {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 6rpx;
+}
+
+.product-right {
+  text-align: right;
+  margin-left: 16rpx;
+}
+
+.product-price {
+  font-size: 26rpx;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.product-qty {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+/* 订单信息 */
+.order-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 28rpx;
+  background-color: #FAFAFA;
+}
+
+.info-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+}
+
+.order-count {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+.info-right {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  margin-right: 8rpx;
+}
+
+.total-symbol {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.total-value {
+  font-size: 36rpx;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* 取餐码 */
+.pickup-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx;
+  margin: 0 28rpx;
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(212, 165, 116, 0.1) 100%);
+  border-radius: var(--radius-md);
+  border: 2rpx dashed var(--color-secondary);
+}
+
+.pickup-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-right: 16rpx;
+}
+
+.pickup-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 8rpx;
+}
+
+/* 订单操作 */
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  padding: 20rpx 28rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.action-btn {
+  padding: 16rpx 32rpx;
+  border-radius: var(--radius-full);
+  font-size: 26rpx;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.action-btn.outline {
+  background-color: transparent;
+  border: 2rpx solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.action-btn.outline:active {
+  background-color: var(--color-bg);
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #FFFFFF;
+  border: none;
+}
+
+.action-btn.primary:active {
+  opacity: 0.9;
+}
+
+/* 底部提示 */
+.list-bottom {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.bottom-text {
+  font-size: 24rpx;
+  color: var(--color-text-light);
+}

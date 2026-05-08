@@ -1,0 +1,94 @@
+<!--pages/order-result/order-result.wxml-->
+<view class="page-result">
+  <!-- 成功图标 -->
+  <view class="result-header">
+    <view class="success-icon">✓</view>
+    <view class="success-text">下单成功</view>
+    <view class="success-desc" wx:if="{{type === 'self'}}">请留意取餐码，到店取餐</view>
+    <view class="success-desc" wx:else>骑手正在赶来，请耐心等待</view>
+  </view>
+
+  <!-- 到店自取 - 取餐码 -->
+  <view class="pickup-card" wx:if="{{type === 'self'}}">
+    <view class="pickup-label">取餐码</view>
+    <view class="pickup-code" bindtap="onCopyCode">{{pickupCode}}</view>
+    <view class="pickup-hint">点击可复制 · 请凭此码到店取餐</view>
+    <view class="pickup-store">
+      <view class="store-icon">🏪</view>
+      <view class="store-name">{{storeName}}</view>
+    </view>
+    <view class="pickup-time">
+      <text class="time-label">预计可取时间</text>
+      <text class="time-value">{{estimateTime}}</text>
+    </view>
+  </view>
+
+  <!-- 外卖配送 - 配送信息 -->
+  <view class="delivery-card" wx:if="{{type === 'delivery'}}">
+    <view class="delivery-status">
+      <view class="status-icon">🛵</view>
+      <view class="status-info">
+        <view class="status-text">等待骑手接单</view>
+        <view class="status-time">预计 {{estimateTime}} 送达</view>
+      </view>
+    </view>
+    
+    <view class="delivery-progress">
+      <view class="progress-line">
+        <view class="progress-dot active"></view>
+        <view class="progress-bar"></view>
+        <view class="progress-dot"></view>
+        <view class="progress-bar"></view>
+        <view class="progress-dot"></view>
+        <view class="progress-bar"></view>
+        <view class="progress-dot"></view>
+      </view>
+      <view class="progress-labels">
+        <text class="label active">已下单</text>
+        <text class="label">配送中</text>
+        <text class="label">已到达</text>
+        <text class="label">已完成</text>
+      </view>
+    </view>
+
+    <view class="delivery-address">
+      <view class="address-icon">📍</view>
+      <view class="address-content">
+        <view class="address-header">
+          <text class="address-name">{{name}}</text>
+          <text class="address-phone">{{phone}}</text>
+        </view>
+        <view class="address-detail">{{address}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info">
+    <view class="info-item">
+      <view class="info-label">订单编号</view>
+      <view class="info-value">{{orderNo}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">订单金额</view>
+      <view class="info-value price">¥{{total}}</view>
+    </view>
+  </view>
+
+  <!-- 联系门店 -->
+  <view class="contact-btn" bindtap="onCallStore">
+    <text class="contact-icon">📞</text>
+    <text>联系门店</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <view class="action-btn outline" bindtap="onViewOrder">查看订单</view>
+    <view class="action-btn primary" bindtap="onContinueOrder">继续点单</view>
+  </view>
+
+  <!-- 返回首页 -->
+  <view class="home-link" bindtap="onGoHome">
+    <text>返回首页</text>
+  </view>
+</view>

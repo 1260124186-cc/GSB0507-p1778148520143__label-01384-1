@@ -1,0 +1,154 @@
+<!--pages/checkout/checkout.wxml-->
+<view class="page-checkout">
+  <!-- 取餐方式 -->
+  <view class="section pickup-section">
+    <view class="section-title">取餐方式</view>
+    <view class="pickup-options">
+      <view 
+        class="pickup-option {{pickupType === 'self' ? 'active' : ''}}"
+        bindtap="onPickupTypeChange"
+        data-type="self"
+      >
+        <view class="option-icon">🚶</view>
+        <view class="option-text">到店自取</view>
+        <view class="option-desc">约15分钟可取</view>
+      </view>
+      <view 
+        class="pickup-option {{pickupType === 'delivery' ? 'active' : ''}}"
+        bindtap="onPickupTypeChange"
+        data-type="delivery"
+      >
+        <view class="option-icon">🛵</view>
+        <view class="option-text">外卖配送</view>
+        <view class="option-desc">约30分钟送达</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 到店自取 - 门店信息 -->
+  <view class="section store-section" wx:if="{{pickupType === 'self'}}">
+    <view class="section-title">取餐门店</view>
+    <view class="store-card">
+      <view class="store-icon">🏪</view>
+      <view class="store-info">
+        <view class="store-name">{{currentStore.name}}</view>
+        <view class="store-address">{{currentStore.address}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 外卖配送 - 配送地址 -->
+  <view class="section address-section" wx:if="{{pickupType === 'delivery'}}">
+    <view class="section-title">配送地址</view>
+    <view class="address-card" bindtap="onSelectAddress">
+      <view wx:if="{{selectedAddress}}" class="address-content">
+        <view class="address-header">
+          <text class="address-name">{{selectedAddress.name}}</text>
+          <text class="address-phone">{{selectedAddress.phone}}</text>
+        </view>
+        <view class="address-detail">{{selectedAddress.address}}</view>
+      </view>
+      <view wx:else class="address-empty">
+        <view class="empty-icon">📍</view>
+        <view class="empty-text">请选择配送地址</view>
+      </view>
+      <view class="address-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="section">
+    <view class="section-title">商品清单 ({{itemCount}}件)</view>
+    <view class="product-list">
+      <view 
+        wx:for="{{cart}}" 
+        wx:key="cartKey"
+        class="product-item"
+      >
+        <image class="product-image" src="{{item.product.image}}" mode="aspectFill" />
+        <view class="product-info">
+          <view class="product-name">{{item.product.name}}</view>
+          <view class="product-specs">
+            <text wx:for="{{item.specs}}" wx:key="name" wx:for-item="spec">{{spec.value}} </text>
+          </view>
+          <view class="product-price">¥{{item.product.price}}</view>
+        </view>
+        <view class="product-quantity">
+          <view class="qty-btn" bindtap="onItemMinus" data-key="{{item.cartKey}}">-</view>
+          <view class="qty-value">{{item.quantity}}</view>
+          <view class="qty-btn plus" bindtap="onItemPlus" data-key="{{item.cartKey}}">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section">
+    <view class="section-title">备注</view>
+    <view class="remark-input">
+      <input 
+        placeholder="如需要请填写备注（少冰、加糖等）" 
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+      />
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="section">
+    <view class="section-title">支付方式</view>
+    <view class="payment-options">
+      <view 
+        class="payment-option {{paymentMethod === 'wechat' ? 'active' : ''}}"
+        bindtap="onPaymentChange"
+        data-method="wechat"
+      >
+        <view class="payment-icon">💳</view>
+        <view class="payment-name">微信支付</view>
+        <view class="payment-check">{{paymentMethod === 'wechat' ? '✓' : ''}}</view>
+      </view>
+      <view 
+        class="payment-option {{paymentMethod === 'balance' ? 'active' : ''}}"
+        bindtap="onPaymentChange"
+        data-method="balance"
+      >
+        <view class="payment-icon">💰</view>
+        <view class="payment-name">余额支付</view>
+        <view class="payment-check">{{paymentMethod === 'balance' ? '✓' : ''}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="section fee-section" wx:if="{{pickupType === 'delivery'}}">
+    <view class="section-title">费用明细</view>
+    <view class="fee-item">
+      <text>商品金额</text>
+      <text>¥{{totalPrice}}</text>
+    </view>
+    <view class="fee-item">
+      <text>配送费</text>
+      <text class="{{deliveryFee === 0 ? 'free' : ''}}">{{deliveryFee === 0 ? '免配送费' : '¥' + deliveryFee}}</text>
+    </view>
+    <view class="fee-tip" wx:if="{{deliveryFee > 0}}">
+      再买¥{{30 - totalPrice}}可免配送费
+    </view>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view class="checkout-bar">
+    <view class="checkout-info">
+      <view class="checkout-label">合计</view>
+      <view class="checkout-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{totalPrice + deliveryFee}}</text>
+      </view>
+      <view class="checkout-detail" wx:if="{{pickupType === 'delivery' && deliveryFee > 0}}">
+        含配送费¥{{deliveryFee}}
+      </view>
+    </view>
+    <view class="checkout-btn {{submitting ? 'disabled' : ''}}" bindtap="onSubmitOrder">
+      {{submitting ? '提交中...' : '提交订单'}}
+    </view>
+  </view>
+</view>

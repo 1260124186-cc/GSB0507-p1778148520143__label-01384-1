@@ -1,0 +1,14 @@
+<!--components/custom-tabbar/custom-tabbar.wxml-->
+<view class="tabbar">
+  <view 
+    wx:for="{{list}}" 
+    wx:key="index"
+    class="tabbar-item {{selected === index ? 'active' : ''}}"
+    bindtap="switchTab"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+  >
+    <view class="tabbar-icon">{{selected === index ? item.iconSelected : item.icon}}</view>
+    <view class="tabbar-text" style="color: {{selected === index ? selectedColor : color}}">{{item.text}}</view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "Coffee Bean",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "custom-tabbar": "/components/custom-tabbar/custom-tabbar"
+  }
+}

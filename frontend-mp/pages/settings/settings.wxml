@@ -1,0 +1,80 @@
+<!--pages/settings/settings.wxml-->
+<view class="page-settings">
+  <!-- 通知设置 -->
+  <view class="section">
+    <view class="section-title">通知设置</view>
+    <view class="setting-item">
+      <view class="item-left">
+        <view class="item-icon">🔔</view>
+        <view class="item-name">消息通知</view>
+      </view>
+      <switch 
+        checked="{{settings.notification}}" 
+        bindchange="onNotificationChange"
+        color="#8B4513"
+      />
+    </view>
+    <view class="setting-item">
+      <view class="item-left">
+        <view class="item-icon">📢</view>
+        <view class="item-name">促销推送</view>
+      </view>
+      <switch 
+        checked="{{settings.promotion}}" 
+        bindchange="onPromotionChange"
+        color="#8B4513"
+      />
+    </view>
+  </view>
+
+  <!-- 存储 -->
+  <view class="section">
+    <view class="section-title">存储</view>
+    <view class="setting-item" bindtap="onClearCache">
+      <view class="item-left">
+        <view class="item-icon">🗑️</view>
+        <view class="item-name">清除缓存</view>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{cacheSize}}</text>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <view class="section-title">关于</view>
+    <view class="setting-item" bindtap="onAbout">
+      <view class="item-left">
+        <view class="item-icon">ℹ️</view>
+        <view class="item-name">关于我们</view>
+      </view>
+      <view class="item-right">
+        <text class="item-value">v1.0.0</text>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="onUserAgreement">
+      <view class="item-left">
+        <view class="item-icon">📄</view>
+        <view class="item-name">用户协议</view>
+      </view>
+      <view class="item-right">
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="onPrivacyPolicy">
+      <view class="item-left">
+        <view class="item-icon">🔒</view>
+        <view class="item-name">隐私政策</view>
+      </view>
+      <view class="item-right">
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="onLogout">退出登录</view>
+</view>

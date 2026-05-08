@@ -1,0 +1,75 @@
+/* pages/settings/settings.wxss */
+
+.page-settings {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding: 24rpx;
+}
+
+.section {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.section-title {
+  padding: 24rpx;
+  font-size: 26rpx;
+  color: var(--color-text-light);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+}
+
+.item-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+}
+
+.item-value {
+  font-size: 26rpx;
+  color: var(--color-text-light);
+  margin-right: 8rpx;
+}
+
+.item-arrow {
+  font-size: 28rpx;
+  color: var(--color-text-light);
+}
+
+.logout-btn {
+  margin-top: 48rpx;
+  padding: 28rpx;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 30rpx;
+  color: #FF4D4F;
+  font-weight: 500;
+}

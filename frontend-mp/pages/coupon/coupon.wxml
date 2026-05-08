@@ -1,0 +1,40 @@
+<!--pages/coupon/coupon.wxml-->
+<view class="page-coupon">
+  <!-- Tab栏 -->
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="index"
+      class="tab-item {{currentTab === index ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-index="{{index}}"
+    >{{item}}</view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <view class="coupon-list">
+    <view wx:if="{{filteredCoupons.length === 0}}" class="empty">
+      <view class="empty-icon">🎫</view>
+      <view class="empty-text">暂无优惠券</view>
+    </view>
+
+    <view 
+      wx:for="{{filteredCoupons}}" 
+      wx:key="id"
+      class="coupon-card"
+    >
+      <view class="coupon-left">
+        <view class="coupon-value">
+          <text wx:if="{{item.isAmount}}" class="symbol">¥</text>
+          <text class="amount">{{item.discount}}</text>
+        </view>
+        <view class="coupon-condition">{{item.condition}}</view>
+      </view>
+      <view class="coupon-right">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-time">有效期至 {{item.validTime}}</view>
+        <view class="coupon-btn" bindtap="onUseCoupon" data-id="{{item.id}}">去使用</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,367 @@
+/* pages/product-detail/product-detail.wxss */
+
+.page-product-detail {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+/* 商品图片 */
+.product-gallery {
+  position: relative;
+  width: 100%;
+  height: 600rpx;
+  background-color: #F5F2EF;
+}
+
+.gallery-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+}
+
+.product-badges {
+  position: absolute;
+  top: 24rpx;
+  left: 24rpx;
+  display: flex;
+  gap: 12rpx;
+}
+
+.badge {
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-sm);
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.badge.hot {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+}
+
+.badge.new {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+}
+
+/* 通用卡片 */
+.card {
+  margin: 24rpx;
+  padding: 24rpx;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 商品信息 */
+.product-info {
+  margin-top: -40rpx;
+  position: relative;
+  z-index: 10;
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-md) var(--radius-md);
+}
+
+.info-header {
+  margin-bottom: 16rpx;
+}
+
+.product-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.product-name-en {
+  font-size: 24rpx;
+  color: var(--color-text-light);
+  margin-top: 8rpx;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.current-price {
+  display: flex;
+  align-items: baseline;
+  color: var(--color-primary);
+}
+
+.price-symbol {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.price-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  margin-left: 4rpx;
+}
+
+.original-price {
+  font-size: 26rpx;
+  color: var(--color-text-light);
+  text-decoration: line-through;
+  margin-left: 16rpx;
+}
+
+.sales-count {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: var(--color-text-light);
+}
+
+.product-desc {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  padding: 8rpx 16rpx;
+  background-color: rgba(139, 69, 19, 0.08);
+  border-radius: var(--radius-full);
+  font-size: 22rpx;
+  color: var(--color-primary);
+}
+
+/* 规格选择 */
+.spec-section {
+  margin-top: 0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 20rpx;
+}
+
+.spec-group {
+  margin-bottom: 24rpx;
+}
+
+.spec-group:last-child {
+  margin-bottom: 0;
+}
+
+.spec-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.spec-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.spec-option {
+  padding: 16rpx 28rpx;
+  background-color: #F5F2EF;
+  border-radius: var(--radius-full);
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.spec-option.active {
+  background-color: rgba(139, 69, 19, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.option-extra {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  margin-left: 8rpx;
+}
+
+/* 数量选择 */
+.quantity-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F5F2EF;
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
+}
+
+.qty-btn.plus {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #FFFFFF;
+}
+
+.qty-btn.disabled {
+  opacity: 0.4;
+}
+
+.qty-value {
+  width: 80rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background-color: var(--color-card);
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.bar-left {
+  display: flex;
+  gap: 32rpx;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.item-icon {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+}
+
+.item-text {
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -12rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border-radius: var(--radius-full);
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar-right {
+  flex: 1;
+  display: flex;
+  gap: 16rpx;
+  margin-left: 32rpx;
+}
+
+.bar-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: var(--radius-full);
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.bar-btn:active {
+  transform: scale(0.98);
+}
+
+.bar-btn.add-cart {
+  background-color: #FFE4B5;
+  color: var(--color-primary);
+}
+
+.bar-btn.buy-now {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #FFFFFF;
+}
+
+/* 加入购物车动画 */
+.cart-animation {
+  position: fixed;
+  left: 50%;
+  top: 300rpx;
+  width: 80rpx;
+  height: 80rpx;
+  margin-left: -40rpx;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.animation-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--color-text-light);
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  margin-bottom: 20rpx;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
